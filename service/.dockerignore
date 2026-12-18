@@ -1,0 +1,3 @@
+# Only the Python source is needed in the build context.
+**
+!app.py
