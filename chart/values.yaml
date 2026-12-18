@@ -1,0 +1,27 @@
+replicaCount: 2
+
+image:
+  repository: enterprise-demo
+  tag: "1.0.0"
+  # Use the local image loaded by kind when it is available.
+  pullPolicy: IfNotPresent
+
+config:
+  appName: enterprise-demo
+  version: "1.0.0"
+
+service:
+  port: 80
+
+ingress:
+  className: nginx
+  host: demo.local
+
+# Starting estimates per pod for this small HTTP service.
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
