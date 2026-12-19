@@ -16,6 +16,11 @@ spec:
         app: worker
         {{- include "lab.labels" . | nindent 8 }}
     spec:
+      securityContext:
+        fsGroup: 65532
+      volumes:
+        - name: worker-cache
+          emptyDir: {}
       containers:
         - name: worker
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -28,6 +33,9 @@ spec:
             - name: {{ $name }}
               value: {{ $value | quote }}
             {{- end }}
+          volumeMounts:
+            - name: worker-cache
+              mountPath: /var/cache/app
           readinessProbe:
             httpGet:
               path: /healthz
